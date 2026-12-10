@@ -295,6 +295,39 @@ Util.fetchFirstAvailable = function(urls, onSuccess, onFailure) {
     }
 }
 
+Util.levenshteinDistance = function (a, b) {
+    if (a.length == 0) return b.length;
+    if (b.length == 0) return a.length;
+
+    if (a.length > b.length) {
+        var temp = a;
+        a = b;
+        b = temp;
+    }
+
+    const row = [];
+    for (var k = 0; k <= a.length; k++) {
+        row[k] = k;
+    }
+
+    for (var i = 1; i <= b.length; i++) {
+        var prev = i;
+        for (var j = 1; j <= a.length; j++) {
+            var val = b.charAt(i - 1) == a.charAt(j - 1)
+              ? row[j - 1]
+              : Math.min(
+                    row[j - 1] + 1,  // substitution
+                    prev + 1,  // insertion
+                    row[j] + 1  // deletion
+                );
+            row[j - 1] = prev;
+            prev = val;
+        }
+        row[a.length] = prev;
+    }
+    return row[a.length];
+}
+
 var Util$ = {};
 
 registerType("Util", [Util, Util$, null]);

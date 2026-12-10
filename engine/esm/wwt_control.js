@@ -41,6 +41,7 @@ import { SimpleLineList } from "./graphics/primitives3d.js";
 import { Sprite2d } from "./graphics/sprite2d.js";
 
 import { AnnotationBatch } from "./annotation.js";
+import { Util } from "./baseutil.js";
 import { CameraParameters, SolarSystemObjects } from "./camera_parameters.js";
 import { Constellations } from "./constellations.js";
 import { Coordinates } from "./coordinates.js";
@@ -2334,13 +2335,22 @@ var WWTControl$ = {
 
     getImagesetByName: function (name) {
         var $enum1 = ss.enumerate(WWTControl.imageSets);
+        var lowercaseName = name.toLowerCase();
+        var closest = null;
+        var minimumDistance = Infinity;
         while ($enum1.moveNext()) {
             var imageset = $enum1.current;
-            if (imageset.get_name().toLowerCase().indexOf(name.toLowerCase()) > -1) {
+            var isetName = imageset.get_name().toLowerCase();
+            if (isetName === lowercaseName) {
                 return imageset;
             }
+            var dist = Util.levenshteinDistance(name, isetName);
+            if (dist < minimumDistance) {
+                minimumDistance = dist;
+                closest = imageset;
+            }
         }
-        return null;
+        return closest;
     },
 
     getImageSetByUrl: function (url) {
