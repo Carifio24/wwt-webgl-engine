@@ -2337,23 +2337,12 @@ var WWTControl$ = {
         function cleanName(n) {
           return n.toLowerCase().replace(/^\s+|\s+$/g, "");
         }
-        var $enum1 = ss.enumerate(WWTControl.imageSets);
-        var lowercaseName = name.toLowerCase();
-        var closest = null;
-        var minimumDistance = Infinity;
-        while ($enum1.moveNext()) {
-            var imageset = $enum1.current;
-            var isetName = imageset.get_name().toLowerCase();
-            if (isetName === lowercaseName) {
-                return imageset;
-            }
-            var dist = Util.levenshteinDistance(name, isetName);
-            if (dist < minimumDistance) {
-                minimumDistance = dist;
-                closest = imageset;
-            }
+        var isetNames = new Array(WWTControl.imageSets.length);
+        for (var i = 0; i < WWTControl.imageSets.length; i++) {
+            isetNames[i] = cleanName(WWTControl.imageSets[i]);
         }
-        return closest;
+        var results = Util.closestDamerauLevenshtein(name, isetNames);
+        return results[0] <= 3 ? results[1] : null;
     },
 
     getImageSetByUrl: function (url) {

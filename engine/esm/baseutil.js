@@ -328,29 +328,73 @@ Util.levenshteinDistance = function (a, b) {
     return row[a.length];
 }
 
-Util.closestDamerauLevenshtein = function (name, candidates) {
-
-  var size = name.length + 1;
-  var rows = [
-    new Int32Array(size),
-    new Int32Array(size),
-    new Int32Array(size),
-  ];
-
-  function dlDistance(a, b) {
-      if (a.length == 0) return b.length;
-      if (b.length == 0) return a.length;
-      
-      if (a.length > b.length) {
-          var temp = a;
-          a = b;
-          b = temp;
-      }
-
-      
-  }
-
-  var $enum1 = ss.enumerate(candidates);
+Util.closestDamerauLevenshtein = function (query, candidates) {
+  
+    var size = query.length + 1;
+    var rows = [
+      new Int32Array(size),
+      new Int32Array(size),
+      new Int32Array(size),
+    ];
+  
+    function dlDistance(a, b) {
+        if (a.length == 0) return b.length;
+        if (b.length == 0) return a.length;
+        
+        if (a.length < b.length) {
+            var temp = a;
+            a = b;
+            b = temp;
+        }
+  
+        for (var j = 0; j <=n; j++) {
+            rows[1][j] = j;
+        }
+  
+        for (var i = 1; i <= a.length; i++) {
+            rows[2] = i;
+            var ai = a.charCodeAt(i - 1);
+            for (var j = 1; j <= n; j++) {
+                var bj = b.charCodeAt(j - 1);
+                var subCost = (ai === bj) ? 0 : 1; 
+                var value = Math.min(
+                  rows[1][j] + 1,   // deletion
+                  rows[2][j-1] + 1,  // insertion
+                  rows[1][j-1] + subCost  // substitution
+                );
+  
+                // This handles the adjacent swap case, which DL treats as cost 1,
+                // rather than the 2 in default Levenshtein (deletion + insertion (at shifted position))
+                if (i > 1 && j > 1 && ai === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === bj) {
+                    value = Math.min(value, rows[0][j - 2] + 1);
+                }
+                rows[2][j] = value;
+            }
+  
+            // Rotate the three rows
+            var temp = rows[0];
+            rows[0] = rows[1];
+            rows[1] = rows[2];
+            rows[2] = temp;
+        }
+        return rows[1][b.length];
+    }
+  
+    var closest = null;
+    var minimumDistance = Infinity;
+    var $enum1 = ss.enumerate(candidates);
+    while ($enum1.moveNext()) {
+        var candidate = $enum1.current;
+        var dist = dlDistance(query, candidate);
+        if (dist < minimumDistance) {
+            minimumDistance = dist;
+            closest = candidate;
+        }
+        if (dist === 0) {
+            return [0, candidate];
+        }
+    }
+    return [minimumDistance, closest];
 };
 
 var Util$ = {};
