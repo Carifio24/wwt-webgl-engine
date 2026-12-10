@@ -305,7 +305,7 @@ Util.levenshteinDistance = function (a, b) {
         b = temp;
     }
 
-    const row = [];
+    var row = [];
     for (var k = 0; k <= a.length; k++) {
         row[k] = k;
     }
@@ -327,6 +327,31 @@ Util.levenshteinDistance = function (a, b) {
     }
     return row[a.length];
 }
+
+Util.closestDamerauLevenshtein = function (name, candidates) {
+
+  var size = name.length + 1;
+  var rows = [
+    new Int32Array(size),
+    new Int32Array(size),
+    new Int32Array(size),
+  ];
+
+  function dlDistance(a, b) {
+      if (a.length == 0) return b.length;
+      if (b.length == 0) return a.length;
+      
+      if (a.length > b.length) {
+          var temp = a;
+          a = b;
+          b = temp;
+      }
+
+      
+  }
+
+  var $enum1 = ss.enumerate(candidates);
+};
 
 var Util$ = {};
 

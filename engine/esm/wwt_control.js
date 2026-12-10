@@ -2334,6 +2334,9 @@ var WWTControl$ = {
     _closeTour: function () { },
 
     getImagesetByName: function (name) {
+        function cleanName(n) {
+          return n.toLowerCase().replace(/^\s+|\s+$/g, "");
+        }
         var $enum1 = ss.enumerate(WWTControl.imageSets);
         var lowercaseName = name.toLowerCase();
         var closest = null;
