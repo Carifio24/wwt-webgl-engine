@@ -638,6 +638,9 @@ TimeSeriesPointSpriteShader.init = function (renderContext) {
     TimeSeriesPointSpriteShader.skyLoc = gl.getUniformLocation(TimeSeriesPointSpriteShader._prog, 'sky');
     TimeSeriesPointSpriteShader.showFarSideLoc = gl.getUniformLocation(TimeSeriesPointSpriteShader._prog, 'showFarSide');
     TimeSeriesPointSpriteShader.minSizeLoc = gl.getUniformLocation(TimeSeriesPointSpriteShader._prog, 'minSize');
+
+    gl.uniform1i(TimeSeriesPointSpriteShader.sampLoc, 0);
+
     gl.enable(WEBGL.BLEND);
     TimeSeriesPointSpriteShader.initialized = true;
 };
@@ -655,7 +658,6 @@ TimeSeriesPointSpriteShader.use = function (renderContext, vertex, texture, line
         var mvMat = Matrix3d.multiplyMatrix(renderContext.get_world(), renderContext.get_view());
         gl.uniformMatrix4fv(TimeSeriesPointSpriteShader.mvMatLoc, false, mvMat.floatArray());
         gl.uniformMatrix4fv(TimeSeriesPointSpriteShader.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(TimeSeriesPointSpriteShader.sampLoc, 0);
         gl.uniform1f(TimeSeriesPointSpriteShader.jNowLoc, jNow);
         gl.uniform1f(TimeSeriesPointSpriteShader.decayLoc, decay);
         gl.uniform4f(TimeSeriesPointSpriteShader.lineColorLoc, lineColor.r / 255, lineColor.g / 255, lineColor.b / 255, lineColor.a / 255);
@@ -761,6 +763,9 @@ TimeSeriesPointQuadShader.init = function (renderContext) {
     TimeSeriesPointQuadShader.showFarSideLoc = gl.getUniformLocation(TimeSeriesPointQuadShader._prog, "showFarSide");
     TimeSeriesPointQuadShader.viewportHeightLoc = gl.getUniformLocation(TimeSeriesPointQuadShader._prog, "viewportHeight");
     TimeSeriesPointQuadShader.viewportWidthLoc = gl.getUniformLocation(TimeSeriesPointQuadShader._prog, "viewportWidth");
+
+    gl.uniform1i(TimeSeriesPointQuadShader.sampLoc, 0);
+
     gl.enable(WEBGL.BLEND);
     gl.blendFunc(WEBGL.SRC_ALPHA, WEBGL.ONE);
     TimeSeriesPointQuadShader.initialized = true;
@@ -779,7 +784,6 @@ TimeSeriesPointQuadShader.use = function (renderContext, vertex, texture, lineCo
     var mvMat = Matrix3d.multiplyMatrix(renderContext.get_world(), renderContext.get_view());
     gl.uniformMatrix4fv(TimeSeriesPointQuadShader.mvMatrixLoc, false, mvMat.floatArray());
     gl.uniformMatrix4fv(TimeSeriesPointQuadShader.pMatrixLoc, false, renderContext.get_projection().floatArray());
-    gl.uniform1i(TimeSeriesPointQuadShader.sampLoc, 0);
     gl.uniform1f(TimeSeriesPointQuadShader.nowLoc, jNow);
     gl.uniform3f(TimeSeriesPointQuadShader.cameraPosLoc, camera.x, camera.y, camera.z);
     gl.uniform1f(TimeSeriesPointQuadShader.decayLoc, decay);
@@ -969,6 +973,9 @@ KeplerPointSpriteShader.init = function (renderContext) {
     KeplerPointSpriteShader.lineColorLoc = gl.getUniformLocation(KeplerPointSpriteShader._prog, 'lineColor');
     KeplerPointSpriteShader.opacityLoc = gl.getUniformLocation(KeplerPointSpriteShader._prog, 'opacity');
     KeplerPointSpriteShader.sampLoc = gl.getUniformLocation(KeplerPointSpriteShader._prog, 'uSampler');
+
+    gl.uniform1i(KeplerPointSpriteShader.sampLoc, 0);
+
     gl.enable(WEBGL.BLEND);
     KeplerPointSpriteShader.initialized = true;
 };
@@ -985,7 +992,6 @@ KeplerPointSpriteShader.use = function (renderContext, worldView, vertex, textur
         gl.useProgram(KeplerPointSpriteShader._prog);
         gl.uniformMatrix4fv(KeplerPointSpriteShader.mvMatLoc, false, worldView.floatArray());
         gl.uniformMatrix4fv(KeplerPointSpriteShader.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(KeplerPointSpriteShader.sampLoc, 0);
         gl.uniform1f(KeplerPointSpriteShader.jNowLoc, jNow);
         gl.uniform1f(KeplerPointSpriteShader.mmLoc, MM);
         gl.uniform4f(KeplerPointSpriteShader.lineColorLoc, lineColor.r / 255, lineColor.g / 255, lineColor.b / 255, lineColor.a / 255);
@@ -1182,6 +1188,9 @@ ModelShader.init = function (renderContext) {
     ModelShader.minBrightnessLoc = gl.getUniformLocation(ModelShader._prog, 'uMinBrightness');
     ModelShader.opacityLoc = gl.getUniformLocation(ModelShader._prog, 'opacity');
     ModelShader.atmosphereColorLoc = gl.getUniformLocation(ModelShader._prog, 'uAtmosphereColor');
+
+    gl.uniform1i(ModelShader.sampLoc, 0);
+
     set_tileUvMultiple(1);
     set_tileDemEnabled(true);
     gl.enable(WEBGL.BLEND);
@@ -1220,7 +1229,6 @@ ModelShader.use = function (renderContext, vertex, index, texture, opacity, noDe
         var sp = Vector3d._transformCoordinate(ModelShader.sunPosition, mvInv);
         sp.normalize();
         gl.uniform3f(ModelShader.sunLoc, sp.x, sp.y, sp.z);
-        gl.uniform1i(ModelShader.sampLoc, 0);
         if (renderContext.space || noDepth) {
             gl.disable(WEBGL.DEPTH_TEST);
         } else {
@@ -1304,6 +1312,9 @@ ModelShaderTan.init = function (renderContext) {
     ModelShaderTan.minBrightnessLoc = gl.getUniformLocation(ModelShaderTan._prog, 'uMinBrightness');
     ModelShaderTan.opacityLoc = gl.getUniformLocation(ModelShaderTan._prog, 'opacity');
     ModelShaderTan.atmosphereColorLoc = gl.getUniformLocation(ModelShaderTan._prog, 'uAtmosphereColor');
+
+    gl.uniform1i(ModelShaderTan.sampLoc, 0);
+
     set_tileUvMultiple(1);
     set_tileDemEnabled(true);
     gl.enable(WEBGL.BLEND);
@@ -1342,7 +1353,6 @@ ModelShaderTan.use = function (renderContext, vertex, index, texture, opacity, n
         var sp = Vector3d._transformCoordinate(ModelShaderTan.sunPosition, mvInv);
         sp.normalize();
         gl.uniform3f(ModelShaderTan.sunLoc, -sp.x, -sp.y, -sp.z);
-        gl.uniform1i(ModelShaderTan.sampLoc, 0);
         if (renderContext.space || noDepth) {
             gl.disable(WEBGL.DEPTH_TEST);
         } else {
@@ -1843,6 +1853,9 @@ ImageShader.init = function (renderContext) {
     ImageShader.opacityLoc = gl.getUniformLocation(ImageShader._prog, 'opacity');
     set_tileUvMultiple(1);
     set_tileDemEnabled(true);
+
+    gl.uniform1i(ImageShader.sampLoc, 0);
+
     gl.enable(WEBGL.BLEND);
     gl.blendFunc(WEBGL.SRC_ALPHA, WEBGL.ONE_MINUS_SRC_ALPHA);
     ImageShader.initialized = true;
@@ -1862,7 +1875,6 @@ ImageShader.use = function (renderContext, vertex, index, texture, opacity, noDe
         gl.uniform1f(ImageShader.opacityLoc, opacity);
         gl.uniformMatrix4fv(ImageShader.mvMatLoc, false, mvMat.floatArray());
         gl.uniformMatrix4fv(ImageShader.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(ImageShader.sampLoc, 0);
         if (renderContext.space || noDepth) {
             gl.disable(WEBGL.DEPTH_TEST);
         } else {
@@ -1945,6 +1957,9 @@ ImageShader2.init = function (renderContext) {
     ImageShader2.mvMatLoc = gl.getUniformLocation(ImageShader2._prog, 'uMVMatrix');
     ImageShader2.sampLoc = gl.getUniformLocation(ImageShader2._prog, 'uSampler');
     ImageShader2.opacityLoc = gl.getUniformLocation(ImageShader2._prog, 'opacity');
+
+    gl.uniform1i(ImageShader2.sampLoc, 0);
+
     set_tileUvMultiple(1);
     set_tileDemEnabled(true);
     gl.enable(WEBGL.BLEND);
@@ -1966,7 +1981,6 @@ ImageShader2.use = function (renderContext, vertex, index, texture, opacity, noD
         gl.uniform1f(ImageShader2.opacityLoc, opacity);
         gl.uniformMatrix4fv(ImageShader2.mvMatLoc, false, mvMat.floatArray());
         gl.uniformMatrix4fv(ImageShader2.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(ImageShader2.sampLoc, 0);
         if (renderContext.space || noDepth) {
             gl.disable(WEBGL.DEPTH_TEST);
         } else {
@@ -2051,6 +2065,9 @@ SpriteShader.init = function (renderContext) {
     SpriteShader.mvMatLoc = gl.getUniformLocation(SpriteShader._prog, 'uMVMatrix');
     SpriteShader.sampLoc = gl.getUniformLocation(SpriteShader._prog, 'uSampler');
     SpriteShader.opacityLoc = gl.getUniformLocation(SpriteShader._prog, 'uOpacity');
+
+    gl.uniform1i(SpriteShader.sampLoc, 0);
+
     set_tileUvMultiple(1);
     set_tileDemEnabled(true);
     gl.enable(WEBGL.BLEND);
@@ -2071,7 +2088,6 @@ SpriteShader.use = function (renderContext, vertex, texture, opacity = 1) {
         var mvMat = Matrix3d.multiplyMatrix(renderContext.get_world(), renderContext.get_view());
         gl.uniformMatrix4fv(SpriteShader.mvMatLoc, false, mvMat.floatArray());
         gl.uniformMatrix4fv(SpriteShader.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(SpriteShader.sampLoc, 0);
         gl.uniform1f(SpriteShader.opacityLoc, opacity);
         gl.disable(WEBGL.DEPTH_TEST);
         disableVertexAttribArrays(gl);
@@ -2144,6 +2160,9 @@ ShapeSpriteShader.init = function (renderContext) {
     ShapeSpriteShader.opacityLoc = gl.getUniformLocation(ShapeSpriteShader._prog, 'uOpacity');
     ShapeSpriteShader.projMatLoc = gl.getUniformLocation(ShapeSpriteShader._prog, 'uPMatrix');
     ShapeSpriteShader.mvMatLoc = gl.getUniformLocation(ShapeSpriteShader._prog, 'uMVMatrix');
+
+    gl.uniform1i(ShapeSpriteShader.sampLoc, 0);
+
     gl.disable(WEBGL.DEPTH_TEST);
     gl.enable(WEBGL.BLEND);
     gl.blendFunc(WEBGL.SRC_ALPHA, WEBGL.ONE_MINUS_SRC_ALPHA);
@@ -2160,7 +2179,6 @@ ShapeSpriteShader.use = function (renderContext, vertex, opacity = 1) {
         var mvMat = Matrix3d.multiplyMatrix(renderContext.get_world(), renderContext.get_view());
         gl.uniformMatrix4fv(ShapeSpriteShader.mvMatLoc, false, mvMat.floatArray());
         gl.uniformMatrix4fv(ShapeSpriteShader.projMatLoc, false, renderContext.get_projection().floatArray());
-        gl.uniform1i(ShapeSpriteShader.sampLoc, 0);
         gl.uniform1f(ShapeSpriteShader.opacityLoc, opacity);
         gl.disable(WEBGL.DEPTH_TEST);
         disableVertexAttribArrays(gl);
